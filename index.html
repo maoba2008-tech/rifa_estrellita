@@ -1,0 +1,99 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2d2968">
+  <title>Rifa Solidaria para Estrellita</title>
+  <meta name="description" content="Elige tu número del 00 al 99 y ayuda con el tratamiento de Estrellita. Sorteo con la Lotería Nacional del 13 de diciembre.">
+  <meta property="og:title" content="Rifa Solidaria para Estrellita">
+  <meta property="og:description" content="Elige tu número del 00 al 99 y ayuda con el tratamiento de Estrellita. Sorteo el 13/12.">
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,900&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/site.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <svg class="paws" viewBox="0 0 900 1600" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">
+    <defs>
+      <symbol id="paw" viewBox="0 0 100 100">
+        <path fill="currentColor" d="M50 52c-14 0-26 14-26 24 0 8 7 11 14 10 6-1 8-3 12-3s6 2 12 3c7 1 14-2 14-10 0-10-12-24-26-24z"/>
+        <ellipse fill="currentColor" cx="22" cy="44" rx="8" ry="11" transform="rotate(-20 22 44)"/>
+        <ellipse fill="currentColor" cx="40" cy="24" rx="9" ry="12"/>
+        <ellipse fill="currentColor" cx="60" cy="24" rx="9" ry="12"/>
+        <ellipse fill="currentColor" cx="78" cy="44" rx="8" ry="11" transform="rotate(20 78 44)"/>
+      </symbol>
+    </defs>
+    <use href="#paw" x="-40" y="570" width="130" height="130" transform="rotate(-8 25 635)"/>
+    <use href="#paw" x="715" y="920" width="190" height="190"/>
+    <use href="#paw" x="-50" y="1200" width="170" height="170" transform="rotate(-6 35 1285)"/>
+    <use href="#paw" x="735" y="1420" width="180" height="180" transform="rotate(10 825 1510)"/>
+  </svg>
+
+  <header class="hero">
+    <img class="hero__photo" src="/estrellita.jpg" width="1400" height="630"
+         alt="Estrellita, una gatita atigrada con un sombrerito de cartón en la cabeza, junto a un perrito blanco">
+    <div class="blob blob--date">
+      <p class="blob__small">Lotería Nacional</p>
+      <p class="blob__big" id="drawShort">13/12</p>
+      <p class="blob__small" id="countdown"></p>
+    </div>
+    <div class="blob blob--sinpe">
+      <p class="blob__small">SINPE</p>
+      <p class="blob__big blob__big--num" id="sinpeNumber">6415 5533</p>
+      <p class="blob__name" id="sinpeName">Diana Maria Quesada Sandi</p>
+    </div>
+    <svg class="hero__wave" viewBox="0 0 900 140" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+      <path fill="#2d2968" d="M0 70C140 0 290 10 430 66S740 120 900 28V140H0Z"/>
+      <path fill="#f7f1ff" d="M0 104C170 54 330 70 480 108S760 138 900 92V140H0Z"/>
+    </svg>
+  </header>
+
+  <main class="page">
+    <p class="kicker">RIFA</p>
+    <h1 class="title">
+      <span class="sr-only">Rifa Solidaria</span>
+      <svg viewBox="0 0 760 190" aria-hidden="true" focusable="false">
+        <text class="title__text" x="380" y="140" text-anchor="middle" textLength="700" lengthAdjust="spacingAndGlyphs">Solidaria</text>
+      </svg>
+    </h1>
+    <p class="cause" id="cause">Para tratamiento de Estrellita!</p>
+
+    <section class="board" aria-labelledby="boardTitle">
+      <h2 class="sr-only" id="boardTitle">Números de la rifa</h2>
+      <p class="status" id="status" role="status" aria-live="polite">Cargando números…</p>
+      <ul class="grid is-loading" id="grid" role="list" aria-label="Números del 00 al 99"></ul>
+      <ul class="legend" aria-label="Significado de los colores">
+        <li><span class="swatch" aria-hidden="true">07</span>Disponible</li>
+        <li><span class="swatch swatch--sold" aria-hidden="true">07</span>Vendido</li>
+      </ul>
+    </section>
+
+    <section class="prize">
+      <p class="prize__line">El ganador se lleva</p>
+      <p class="prize__line" id="prizeLine">50 mil colones! 13/12</p>
+      <p class="prize__rule" id="rule">El número ganador es el que coincida con las dos últimas cifras del premio mayor de la Lotería Nacional del 13 de diciembre.</p>
+    </section>
+
+    <section class="how" aria-labelledby="howTitle">
+      <h2 id="howTitle">Cómo participar</h2>
+      <ol>
+        <li><span>Toca un número disponible en la cuadrícula.</span></li>
+        <li><span>Haz el SINPE al <strong id="sinpeNumber2">6415 5533</strong> a nombre de <span id="sinpeName2">Diana Maria Quesada Sandi</span>.<span id="priceNote"></span></span></li>
+      </ol>
+    </section>
+  </main>
+
+  <footer class="foot">
+    <p>Gracias por ayudar a Estrellita.</p>
+    <a class="foot__admin" href="/admin">Administrar</a>
+  </footer>
+
+  <dialog id="sheet" class="sheet" aria-labelledby="sheetTitle">
+    <div class="sheet__body" id="sheetBody"></div>
+  </dialog>
+</body>
+</html>

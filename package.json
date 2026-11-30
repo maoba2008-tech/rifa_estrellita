@@ -1,0 +1,23 @@
+{
+  "name": "rifa-solidaria",
+  "version": "1.0.0",
+  "description": "Rifa Solidaria para el tratamiento de Estrellita (números 00-99) con modo administrador.",
+  "main": "server.js",
+  "private": true,
+  "scripts": {
+    "start": "node server.js",
+    "dev": "node --watch server.js"
+  },
+  "engines": {
+    "node": ">=18"
+  },
+  "dependencies": {
+    "cookie-parser": "^1.4.7",
+    "dotenv": "^18.0.10",
+    "express": "^4.22.3",
+    "express-rate-limit": "^8.7.5",
+    "helmet": "^8.3.0",
+    "jsonwebtoken": "^9.0.3",
+    "mongodb": "^7.9.1"
+  }
+}

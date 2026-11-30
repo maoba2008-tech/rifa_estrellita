@@ -1,0 +1,104 @@
+<!doctype html>
+<html lang="es-CR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover, interactive-widget=resizes-content">
+  <meta name="theme-color" content="#2d2968">
+  <meta name="robots" content="noindex, nofollow">
+  <title>Administrar rifa</title>
+  <link rel="icon" href="/favicon.svg" type="image/svg+xml">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Fraunces:ital,wght@1,900&family=Montserrat:wght@500;600;700;800&display=swap">
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/admin.css">
+  <script src="/admin.js" defer></script>
+</head>
+<body>
+  <header class="bar">
+    <h1 class="bar__title">Administrar rifa</h1>
+    <div class="bar__links">
+      <a class="btn btn--bar" href="/">Ver página</a>
+      <button class="btn btn--bar" type="button" id="logout" hidden>Salir</button>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <p id="boot" class="muted">Cargando…</p>
+
+    <section id="login" hidden aria-labelledby="loginTitle">
+      <form id="loginForm" class="login" novalidate>
+        <h2 id="loginTitle" class="login__title">Entrar como administrador</h2>
+        <label class="field"><span>Usuario</span>
+          <input id="user" type="text" autocomplete="username" autocapitalize="none" autocorrect="off" spellcheck="false" enterkeyhint="next" required>
+        </label>
+        <label class="field"><span>Contraseña</span>
+          <input id="password" type="password" autocomplete="current-password" enterkeyhint="go" required>
+        </label>
+        <p class="err" id="loginError" role="alert"></p>
+        <button class="btn btn--primary" type="submit" id="loginBtn">Entrar</button>
+      </form>
+    </section>
+
+    <section id="panel" hidden>
+      <dl class="stats" id="stats"></dl>
+
+      <div class="tabs" role="tablist" aria-label="Vista">
+        <button class="tab" role="tab" id="tabGridBtn" aria-selected="true" aria-controls="tabGrid" type="button">Cuadrícula</button>
+        <button class="tab" role="tab" id="tabListBtn" aria-selected="false" aria-controls="tabList" type="button" tabindex="-1">Vendidos</button>
+      </div>
+
+      <div id="tabGrid" role="tabpanel" aria-labelledby="tabGridBtn">
+        <p class="muted">Toca un número para registrar o cambiar su venta.</p>
+        <ul class="grid" id="grid" role="list" aria-label="Números del 00 al 99"></ul>
+        <ul class="legend" aria-label="Significado de los colores">
+          <li><span class="swatch" aria-hidden="true"></span>Disponible</li>
+          <li><span class="swatch swatch--owed" aria-hidden="true">!</span>Vendido, sin pagar</li>
+          <li><span class="swatch swatch--paid" aria-hidden="true">✓</span>Vendido y pagado</li>
+        </ul>
+      </div>
+
+      <div id="tabList" role="tabpanel" aria-labelledby="tabListBtn" hidden>
+        <label class="field"><span>Buscar por número, nombre o teléfono</span>
+          <input id="search" type="search" autocomplete="off" autocapitalize="none" enterkeyhint="search">
+        </label>
+        <div class="tablewrap">
+          <table class="table">
+            <thead><tr><th scope="col">Nº</th><th scope="col">Comprador</th><th scope="col">Teléfono</th><th scope="col">Pago</th></tr></thead>
+            <tbody id="rows"></tbody>
+          </table>
+        </div>
+        <p class="muted" id="emptyList" hidden>Todavía no hay números vendidos. Toca un número en la cuadrícula para registrar una venta.</p>
+      </div>
+    </section>
+  </main>
+
+  <dialog id="edit" class="sheet" aria-labelledby="editTitle">
+    <form id="editForm" class="sheet__body" novalidate>
+      <h2 class="sheet__title" id="editTitle">Número 00</h2>
+      <fieldset class="seg">
+        <legend class="sr-only">Estado del número</legend>
+        <label class="seg__opt"><input type="radio" name="sold" value="no"><span>Disponible</span></label>
+        <label class="seg__opt"><input type="radio" name="sold" value="yes"><span>Vendido</span></label>
+      </fieldset>
+      <div id="soldFields" class="fields">
+        <label class="switch"><input type="checkbox" id="paid" role="switch"><span class="switch__track" aria-hidden="true"></span><span class="switch__label">Ya pagó</span></label>
+        <label class="field"><span>Nombre del comprador</span>
+          <input id="buyerName" type="text" maxlength="80" autocomplete="off" enterkeyhint="next">
+        </label>
+        <label class="field"><span>Teléfono</span>
+          <input id="phone" type="tel" inputmode="tel" maxlength="30" autocomplete="off" enterkeyhint="done">
+        </label>
+      </div>
+      <p class="warn" id="releaseWarning" hidden>Al guardar se borrarán el pago, el nombre y el teléfono de este número.</p>
+      <p class="err" id="editError" role="alert"></p>
+      <div class="sheet__actions">
+        <button class="btn btn--primary" type="submit" id="saveBtn">Guardar cambios</button>
+        <button class="btn btn--ghost" type="button" id="cancelBtn">Cancelar</button>
+      </div>
+    </form>
+  </dialog>
+
+  <div class="toast" id="toast" role="status" aria-live="polite"></div>
+</body>
+</html>
